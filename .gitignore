@@ -1,0 +1,83 @@
+
+# ==============================
+# Python cache and build files
+# ==============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+build/
+dist/
+
+# ==============================
+# Virtual environments
+# ==============================
+.venv/
+venv/
+env/
+.venv-vllm/
+
+# ==============================
+# Testing and coverage
+# ==============================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ==============================
+# Environment variables / secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# AWS credentials
+.aws/
+aws-credentials*
+credentials.json
+
+# Private keys
+*.pem
+*.key
+
+# ==============================
+# IDE and editor files
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# Logs and temporary files
+# ==============================
+*.log
+*.tmp
+temp/
+tmp/
+
+# ==============================
+# ML model weights and checkpoints
+# ==============================
+*.safetensors
+*.pth
+*.pt
+*.ckpt
+*.gguf
+
+# ==============================
+# ML experiment tracking
+# ==============================
+wandb/
+mlruns/
+
+# ==============================
+# Hugging Face cache
+# ==============================
+.huggingface/
+.cache/
+
+# ==============================
+# Operating system files
+# ==============================
+.DS_Store
+Thumbs.db

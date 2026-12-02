@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "ComparisonReport",
+  "required": [
+    "requirement_id",
+    "baseline_run_id",
+    "system_run_id",
+    "optimization_time_seconds",
+    "human_intervention_steps",
+    "configs_evaluated",
+    "measured_p95_latency_ms",
+    "measured_throughput_rps",
+    "gpu_hours",
+    "cost_usd_per_1k_requests",
+    "requirements_satisfied",
+    "best_known_valid_cost_usd_per_1k_req",
+    "cost_difference_pct",
+    "optimization_time_reduction_pct",
+    "human_effort_reduction_pct",
+    "optimization_quality_pct_above_best_known",
+    "summary_table_text"
+  ],
+  "properties": {
+    "requirement_id": { "type": "string" },
+    "baseline_run_id": { "type": "string" },
+    "system_run_id": { "type": "string" },
+    "optimization_time_seconds": {
+      "type": "object",
+      "required": ["traditional", "system"],
+      "properties": {
+        "traditional": { "type": "number" },
+        "system": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "human_intervention_steps": {
+      "type": "object",
+      "required": ["traditional", "system"],
+      "properties": {
+        "traditional": { "type": "integer" },
+        "system": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "configs_evaluated": {
+      "type": "object",
+      "required": ["traditional", "system"],
+      "properties": {
+        "traditional": { "type": "integer" },
+        "system": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "measured_p95_latency_ms": {
+      "type": "object",
+      "required": ["traditional", "system"],
+      "properties": {
+        "traditional": { "type": "number" },
+        "system": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "measured_throughput_rps": {
+      "type": "object",
+      "required": ["traditional", "system"],
+      "properties": {
+        "traditional": { "type": "number" },
+        "system": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "gpu_hours": {
+      "type": "object",
+      "required": ["traditional", "system"],
+      "properties": {
+        "traditional": { "type": "number" },
+        "system": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "cost_usd_per_1k_requests": {
+      "type": "object",
+      "required": ["traditional", "system"],
+      "properties": {
+        "traditional": { "type": "number" },
+        "system": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "requirements_satisfied": {
+      "type": "object",
+      "required": ["traditional", "system"],
+      "properties": {
+        "traditional": { "type": "boolean" },
+        "system": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "best_known_valid_cost_usd_per_1k_req": { "type": "number" },
+    "cost_difference_pct": { "type": "number" },
+    "optimization_time_reduction_pct": { "type": "number" },
+    "human_effort_reduction_pct": { "type": "number" },
+    "optimization_quality_pct_above_best_known": { "type": "number" },
+    "summary_table_text": { "type": "string" }
+  },
+  "additionalProperties": false
+}

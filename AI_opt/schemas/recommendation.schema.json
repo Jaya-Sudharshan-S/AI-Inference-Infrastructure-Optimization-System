@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Recommendation",
+  "required": [
+    "requirement_id",
+    "recommended_config_id",
+    "recommended_config_cost_usd_per_1k_req",
+    "evaluated_configs",
+    "rejected_configs",
+    "pareto_set",
+    "current_config_id",
+    "current_config_evaluation",
+    "cost_savings_vs_current_pct",
+    "summary_text"
+  ],
+  "properties": {
+    "requirement_id": { "type": "string" },
+    "recommended_config_id": { "type": ["string", "null"] },
+    "recommended_config_cost_usd_per_1k_req": { "type": ["number", "null"] },
+    "evaluated_configs": {
+      "type": "array",
+      "items": { "$ref": "evaluation_result.schema.json" }
+    },
+    "rejected_configs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["config_id", "reason"],
+        "properties": {
+          "config_id": { "type": "string" },
+          "reason": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "pareto_set": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "current_config_id": { "type": ["string", "null"] },
+    "current_config_evaluation": {
+      "oneOf": [
+        { "$ref": "evaluation_result.schema.json" },
+        { "type": "null" }
+      ]
+    },
+    "cost_savings_vs_current_pct": { "type": ["number", "null"] },
+    "summary_text": { "type": "string" }
+  },
+  "additionalProperties": false
+}

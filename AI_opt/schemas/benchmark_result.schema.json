@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "BenchmarkResult",
+  "required": [
+    "config_id",
+    "run_id",
+    "timestamp",
+    "warm_up_requests_excluded",
+    "measured_requests",
+    "latency_ms",
+    "time_to_first_token_ms",
+    "throughput_rps",
+    "tokens_per_sec",
+    "gpu_utilization_pct",
+    "gpu_memory_used_gb",
+    "error_rate",
+    "model_load_time_excluded",
+    "status",
+    "engine",
+    "engine_version",
+    "region"
+  ],
+  "properties": {
+    "config_id": { "type": "string" },
+    "run_id": { "type": "string" },
+    "timestamp": { "type": "string" },
+    "warm_up_requests_excluded": { "type": "integer", "minimum": 1 },
+    "measured_requests": { "type": "integer" },
+    "latency_ms": {
+      "type": "object",
+      "required": ["p50", "p95", "p99", "mean"],
+      "properties": {
+        "p50": { "type": "number" },
+        "p95": { "type": "number" },
+        "p99": { "type": "number" },
+        "mean": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "time_to_first_token_ms": {
+      "type": "object",
+      "required": ["p50", "p95"],
+      "properties": {
+        "p50": { "type": "number" },
+        "p95": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "throughput_rps": { "type": "number" },
+    "tokens_per_sec": { "type": "number" },
+    "gpu_utilization_pct": { "type": "number" },
+    "gpu_memory_used_gb": { "type": "number" },
+    "error_rate": { "type": "number" },
+    "model_load_time_excluded": { "type": "boolean", "enum": [true] },
+    "status": { "type": "string", "enum": ["completed", "invalid_early_stopped", "benchmark_failed"] },
+    "engine": { "type": "string" },
+    "engine_version": { "type": "string" },
+    "region": { "type": "string" }
+  },
+  "additionalProperties": false
+}

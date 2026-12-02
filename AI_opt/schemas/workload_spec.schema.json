@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "WorkloadSpec",
+  "required": [
+    "workload_id",
+    "model",
+    "task_type",
+    "request_rate_rps",
+    "concurrency",
+    "input_tokens",
+    "output_tokens",
+    "traffic_pattern",
+    "dataset_name",
+    "random_seed"
+  ],
+  "properties": {
+    "workload_id": { "type": "string" },
+    "model": { "type": "string" },
+    "task_type": { "type": "string", "enum": ["chat", "completion", "embedding"] },
+    "request_rate_rps": { "type": "number" },
+    "concurrency": { "type": "number" },
+    "input_tokens": {
+      "type": "object",
+      "required": ["p50", "p95"],
+      "properties": {
+        "p50": { "type": "integer" },
+        "p95": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "output_tokens": {
+      "type": "object",
+      "required": ["p50", "p95"],
+      "properties": {
+        "p50": { "type": "integer" },
+        "p95": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "traffic_pattern": { "type": "string", "enum": ["steady", "bursty"] },
+    "dataset_name": { "type": "string", "enum": ["sharegpt", "random"] },
+    "random_seed": { "type": "integer" }
+  },
+  "additionalProperties": false
+}

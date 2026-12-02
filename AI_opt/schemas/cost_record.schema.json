@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "CostRecord",
+  "required": [
+    "config_id",
+    "instance_hourly_usd",
+    "replicas",
+    "effective_hourly_usd",
+    "startup_overhead_usd",
+    "cost_per_request_usd",
+    "cost_per_1k_tokens_usd",
+    "pricing_source",
+    "pricing_fetched_at"
+  ],
+  "properties": {
+    "config_id": { "type": "string" },
+    "instance_hourly_usd": { "type": "number" },
+    "replicas": { "type": "integer", "minimum": 1 },
+    "effective_hourly_usd": { "type": "number" },
+    "startup_overhead_usd": { "type": "number" },
+    "cost_per_request_usd": { "type": "number" },
+    "cost_per_1k_tokens_usd": { "type": "number" },
+    "pricing_source": { "type": "string", "enum": ["aws_pricing_api", "spot_price_history"] },
+    "pricing_fetched_at": { "type": "string" }
+  },
+  "additionalProperties": false
+}

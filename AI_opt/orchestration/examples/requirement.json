@@ -1,0 +1,9 @@
+{
+  "requirement_id": "req-001",
+  "workload_id": "wl-001",
+  "max_p95_latency_ms": 500,
+  "max_p99_latency_ms": null,
+  "min_throughput_rps": 20,
+  "max_cost_per_1k_requests_usd": null,
+  "current_config_id": "none-g4dn.xlarge-r1-base"
+}

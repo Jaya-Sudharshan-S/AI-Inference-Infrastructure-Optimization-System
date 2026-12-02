@@ -1,0 +1,12 @@
+{
+  "workload_id": "wl-001",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "task_type": "chat",
+  "request_rate_rps": 10,
+  "concurrency": 50,
+  "input_tokens": {"p50": 128, "p95": 512},
+  "output_tokens": {"p50": 64, "p95": 256},
+  "traffic_pattern": "steady",
+  "dataset_name": "sharegpt",
+  "random_seed": 42
+}

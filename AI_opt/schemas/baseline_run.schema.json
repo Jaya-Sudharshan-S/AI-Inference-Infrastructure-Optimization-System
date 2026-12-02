@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "BaselineRun",
+  "required": [
+    "baseline_run_id",
+    "requirement_id",
+    "protocol_version",
+    "started_at",
+    "ended_at",
+    "time_spent_seconds",
+    "configs_considered",
+    "configs_benchmarked",
+    "manual_steps_log",
+    "final_config_id",
+    "final_config_valid",
+    "notes"
+  ],
+  "properties": {
+    "baseline_run_id": { "type": "string" },
+    "requirement_id": { "type": "string" },
+    "protocol_version": { "type": "string" },
+    "started_at": { "type": "string" },
+    "ended_at": { "type": "string" },
+    "time_spent_seconds": { "type": "number", "exclusiveMinimum": 0 },
+    "configs_considered": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "configs_benchmarked": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "manual_steps_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["timestamp", "step_description", "step_type"],
+        "properties": {
+          "timestamp": { "type": "string" },
+          "step_description": { "type": "string" },
+          "step_type": { "type": "string", "enum": ["selection", "benchmark_run", "cost_calc", "sla_check", "decision"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "final_config_id": { "type": ["string", "null"] },
+    "final_config_valid": { "type": "boolean" },
+    "notes": { "type": ["string", "null"] }
+  },
+  "additionalProperties": false
+}

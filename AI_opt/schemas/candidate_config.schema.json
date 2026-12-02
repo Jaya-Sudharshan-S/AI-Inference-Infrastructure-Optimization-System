@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "CandidateConfig",
+  "required": [
+    "config_id",
+    "model",
+    "quantization",
+    "instance_type",
+    "gpu_count",
+    "replicas",
+    "max_num_seqs",
+    "max_concurrent_requests"
+  ],
+  "properties": {
+    "config_id": { "type": "string" },
+    "model": { "type": "string" },
+    "quantization": { "type": "string", "enum": ["none", "int8", "awq"] },
+    "instance_type": { "type": "string", "enum": ["g4dn.xlarge", "g5.xlarge"] },
+    "gpu_count": { "type": "integer", "enum": [1] },
+    "replicas": { "type": "integer", "minimum": 1 },
+    "max_num_seqs": { "type": "integer", "minimum": 1 },
+    "max_concurrent_requests": { "type": "integer", "minimum": 1 }
+  },
+  "additionalProperties": false
+}
